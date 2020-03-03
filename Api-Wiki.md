@@ -19,7 +19,7 @@ Biedaflix uses JWT based authentication
 
 **Path**
 ```
-POST /api/register
+POST /register
 ```
 
 **content-type=application/json**
@@ -42,7 +42,7 @@ HTTP Status Code                  | Scenario
 
 **Path**
 ```
-POST /api/login
+POST /login
 ```
 **content-type=application/json**
 
@@ -67,7 +67,7 @@ This set of endpoints is responsible for handling origins of series, like Netfli
 
 **Path**
 ```
-POST /api/streamingSource
+POST /streamingSources
 ```
 
 **content-type=multipart/form-data**
@@ -80,7 +80,7 @@ Parameter                         | Type    | Description
 **Example request (with only necesarry headers)**
 ```bash
 curl --request POST \
-  --url http://localhost/api/streamingSource \
+  --url http://api.biedaflix.pl/streamingSource \
   --header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0LmVtYWlsQGdtYWlsLmNvbSIsImlhdCI6MTU4MDY5MDczMCwiZXhwIjoxNTgwODYzNTMwfQ.pTFaaGWlv1ItF0d-cZLF9dmnw1eN9f3HKJkYJvhfVcQ' \
   --header 'content-type: multipart/form-data;\
   --form name=netflix \
@@ -95,11 +95,66 @@ HTTP Status Code                  | Scenario
 201 Created                     | streaming source was created
 400 Bad Request                 | all other cases
 
+the response is an updated object
+
+Property    | Type    | Description
+------------|---------|------------
+`id`        | string | ID of the service
+`name`   | string  | Name of the message
+`path` | URL | url to image
+
+```json
+{
+        "id": "5e3770e86c5d61571b3dff8a",
+        "name": "netflix",
+        "path": "http://api.biedaflix.pl/files/StreamingServiceSource/netflix.png"
+}
+```
+
 ---
 
 **Path**
 ```
-GET /api/streamingSource
+PATCH /streamingSources
+```
+
+**content-type=multipart/form-data**
+
+Parameter           | Required             | Type    | Description
+--------------------|-------------|---------|------------
+`name`              | false         | string  | streaming service name
+`logo`              | false         | multipartFile  | streaming service logo
+
+
+**Response**
+
+HTTP Status Code                  | Scenario
+----------------------------------|---------------------
+201 Created                     | streaming source was created
+400 Bad Request                 | all other cases
+
+the response is an updated object
+
+Property    | Type    | Description
+------------|---------|------------
+`id`        | string | ID of the service
+`name`   | string  | Name of the message
+`path` | URL | url to image
+
+```json
+{
+        "id": "5e3770e86c5d61571b3dff8a",
+        "name": "netflix",
+        "path": "http://api.biedaflix.pl/files/StreamingServiceSource/netflix.png"
+}
+```
+
+
+---
+
+**Path**
+```
+GET /streamingSource
 ```
 
 **Parameters**
@@ -121,7 +176,7 @@ Property    | Type    | Description
 ------------|---------|------------
 `id`        | string | ID of the service
 `name`   | string  | Name of the message
-`resourcePath` | URL | url to image
+`path` | URL | url to image
 
 **Example**
 
@@ -131,12 +186,12 @@ Property    | Type    | Description
     {
         "id": "5e3770e86c5d61571b3dff8a",
         "name": "netflix",
-        "resourcePath": "http://localhost/api/files/StreamingServiceSource/netflix.png"
+        "path": "http://api.biedaflix.pl/files/StreamingServiceSource/netflix.png"
     },
     {
         "id": "5e3772ec6c5d61571b3dff8b",
         "name": "disnenyxD",
-        "resourcePath": "http://localhost.pl/api/files/StreamingServiceSource/disnenyxD.png"
+        "path": "http://api.biedaflix.pl/files/StreamingServiceSource/disnenyxD.png"
     }
 ]
 ```
@@ -145,7 +200,7 @@ Property    | Type    | Description
 
 **Path**
 ```
-POST /api/series
+POST /series
 ```
 **content-type=multipart/form-data**
 
@@ -187,7 +242,7 @@ HTTP Status Code                  | Scenario
 
 **Path**
 ```
-GET /api/series
+GET /series
 ```
 
 **Parameters**
@@ -212,7 +267,7 @@ Property    | Type    | Description
 `description` | string | Episode description
 `banner` | object | object containing path to banner resource
 `logo` |object | object containing path to logo resource
-`streamingServiceId` | string | [Streaming Source](#Streaming-Source)
+`sourceId` | string | [Streaming Source ID](#Streaming-Source)
 `onGoing` | boolean | is the series currently beeing aired
 `seasons` | HashMap | hash map containing current seasons, each season is a list of EpisodeLightResponse object, which is described in the table below
 
@@ -241,7 +296,7 @@ Property    | Type    | Description
         "logo": {
             "path": "http://biedaflix.pl/api/files/series/Lord_Of_The_Rings/logo.png"
         },
-        "streamingServiceId": "5e3770e86c5d61571b3dff8a",
+        "sourceId": "5e3770e86c5d61571b3dff8a",
         "onGoing": true,
         "seasons": {
             "1": [
@@ -269,7 +324,7 @@ Property    | Type    | Description
 
 **Path**
 ```
-POST /api/episode
+POST /episode
 ```
 **Parameters**
 
@@ -296,7 +351,7 @@ HTTP Status Code                  | Scenario
 
 **Path**
 ```
-GET /api/episode?id
+GET /episode?id
 ```
 **Parameters**
 
@@ -326,7 +381,7 @@ Property    | Type    | Description
 
 **Example**
 
-list of thumbs is usualy really long, but in this example it's cut for readability.
+list of thumbs is usually really long, but in this example it's cut for readability.
 
 ```json
 {
