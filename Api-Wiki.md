@@ -2,7 +2,7 @@
 
 # Table of Contens #
 
-1. [Login](#login)
+1. [Authentication](#Authentication)
 1. [Streaming Source](#Streaming-Source)
 1. [Series](#Series)
 1. [Torrent Status](#Torrent-Status)
@@ -11,59 +11,15 @@
 # General Information #
 - All api endpoints require [authentication](#authentication) except for /login and /register
 
-# Authentication #
 
-Biedaflix uses JWT based authentication
-
-## Register ##
-
-**Path**
-```
-POST /register
-```
-
-**content-type=application/json**
-
-Parameter                         | Type    | Description
-----------------------------------|---------|------------
-`email`                        | string  | email used to access biedaflix
-`password`                        | string  | Password used to access biedaflix
-
-**Response**
-
-HTTP Status Code                  | Scenario
-----------------------------------|---------------------
-201 Created                     | user was created
-400 Bad Request                 | all other cases
-
----
-
-## Login ##
-
-**Path**
-```
-POST /login
-```
-**content-type=application/json**
-
-Parameter                         | Type    | Description
-----------------------------------|---------|------------
-`email`                        | string  | email used to access biedaflix
-`password`                        | string  | Password used to access biedaflix
-
-
-**Response**
-
-HTTP Status Code                  | Scenario
-----------------------------------|---------------------
-200 OK                     | succes
-401 Unauthorized                 | authorization failed
-
-Upon succesful authorization this endpoint will return http-only cookie
 
 # Streaming Source #
 
 This set of endpoints is responsible for handling origins of series, like Netflix or Disney+
+
+
+
+
 
 **Path**
 ```
