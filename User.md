@@ -14,7 +14,7 @@ Property    | Type
 `username`  | string 
 
 **Example**
-```javascript
+```yaml
 {
     "id": "5e61835840284b022c161c5e",
     "email": "example@example.com",
@@ -36,7 +36,7 @@ Property    | Type    | Description
 
 **Example**
 
-```javascript
+```yaml
 {
     "id": "5e61835840284b022c161c5e",
     "email": "example@example.com",
