@@ -12,13 +12,9 @@
 - All api endpoints require [authentication](#authentication) except for /login and /register
 
 
-
 # Streaming Source #
 
 This set of endpoints is responsible for handling origins of series, like Netflix or Disney+
-
-
-
 
 
 **Path**
