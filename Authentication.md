@@ -53,6 +53,8 @@ POST /register
 
 **content-type=application/json**
 
+**Request Body**
+
 Parameter                         | Type    | Description
 ----------------------------------|---------|------------
 `email`                        | string  | email used to access biedaflix
@@ -75,6 +77,8 @@ HTTP Status Code                  | Scenario
 POST /login
 ```
 **content-type=application/json**
+
+**Request Body**
 
 Parameter                         | Type    | Description
 ----------------------------------|---------|------------

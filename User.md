@@ -11,7 +11,7 @@
 
 # Responses #
 
-While interacting with api you can get 2 different User responses from the server
+While interacting with API you can get 2 different User responses from the server
 
 
 ## Standard User Response ###
