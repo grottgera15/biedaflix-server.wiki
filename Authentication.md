@@ -15,7 +15,7 @@ Cookie Name               | Description
 `jwt_token_expiry`        | contains UNIX timestamp which represents expiry time of jwt in `jwt_token` cookie
 
 
-JWT inside `jwt_token` cookie after decoding contains 
+JWT inside `jwt_token` cookie after decoding contains [Administrative User Response](#Administrative-User-Response)
 
 ```json
 {
@@ -89,4 +89,4 @@ HTTP Status Code                  | Scenario
 200 OK                            | success
 401 Unauthorized                  | authorization failed which means either bad credentials or user is not accepted to access biedaflix
 
-Upon succesful authorization this endpoint will return http-only cookie
+Upon succesful authorization this endpoint will set all three cookies

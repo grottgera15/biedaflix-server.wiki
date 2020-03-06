@@ -1,6 +1,6 @@
 
 
-# Table of Contens #
+# Table of Content #
 
 1. [Authentication](#Authentication)
 1. [Streaming Source](#Streaming-Source)
