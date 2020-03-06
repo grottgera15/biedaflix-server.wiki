@@ -43,7 +43,7 @@ Property    | Type    | Description
 
 **Example**
 
-```yaml
+```javascript
 {
     "id": "5e61835840284b022c161c5e",
     "email": "example@example.com",
