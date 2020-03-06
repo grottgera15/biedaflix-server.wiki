@@ -80,7 +80,9 @@ HTTP Status Code                  | Scenario
 
 response is a list of all available [Authorities](#Authorities)
 
+
 **Example**
+
 
 ```yaml
 [
@@ -135,7 +137,7 @@ HTTP Status Code                  | Scenario
 
 Response is a list of [Role Response](#Role-Response) objectsd
 
-** Example **
+**Example**
 
 ```yaml
 
