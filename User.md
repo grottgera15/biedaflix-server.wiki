@@ -1,9 +1,13 @@
 # Table of Content #
 1. [Responses](#Responses)
-1. [Streaming Source](#Streaming-Source)
-    1. [Series](#Series)
-    2. [Torrent Status](#Torrent-Status)
-    2. [Episodes](#Episodes)
+    1. [Administrative User Response](#Administrative-User-Response)
+    1. [Standard User Response](#Standard-User-Response)
+1. [Endpoints](#Endpoints)
+    1. [Register User](#Register-User)
+    1. [Get Single User](#Get-Single-User)
+    1. [Get All Users](#Get-All-Users)
+    1. [Update User](#Update-User)
+    1. [Delete User](#Delete-User)
 
 # Responses #
 
@@ -43,7 +47,7 @@ Property    | Type    | Description
 
 **Example**
 
-```javascript
+```yaml
 {
     "id": "5e61835840284b022c161c5e",
     "email": "example@example.com",
@@ -365,5 +369,4 @@ HTTP Status Code                  | Scenario
 ----------------------------------|---------------------
 204 NO Content                    | all scenarios
 
-
-```
+---
