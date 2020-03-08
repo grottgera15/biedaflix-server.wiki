@@ -1,13 +1,14 @@
 # Table of Content #
-1. [Responses](#Responses)
-    1. [Administrative User Response](#Administrative-User-Response)
-    1. [Standard User Response](#Standard-User-Response)
-1. [Endpoints](#Endpoints)
-    1. [Register User](#Register-User)
-    1. [Get Single User](#Get-Single-User)
-    1. [Get All Users](#Get-All-Users)
-    1. [Update User](#Update-User)
-    1. [Delete User](#Delete-User)
+- [Table of Content](#table-of-content)
+- [Responses](#responses)
+  - [Standard User Response](#standard-user-response)
+  - [Administrative User Response](#administrative-user-response)
+- [Endpoints](#endpoints)
+  - [Register User](#register-user)
+  - [Get Single User](#get-single-user)
+  - [Get All Users](#get-all-users)
+  - [Update User](#update-user)
+  - [Delete User](#delete-user)
 
 # Responses #
 
@@ -158,7 +159,7 @@ GET /users
 
 HTTP Status Code                  | Scenario
 ----------------------------------|---------------------
-201 Created                       | all scenarios
+200 OK                       | all scenarios
 
 response is a list of [Standard User Response](#Standard-User-Response)
 
