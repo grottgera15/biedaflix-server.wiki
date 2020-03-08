@@ -78,7 +78,7 @@ Property    | Type    | Description
 ***content-type=application/json***
 
 ```
-POST /user
+POST /users
 ```
 
 **Request Body**
