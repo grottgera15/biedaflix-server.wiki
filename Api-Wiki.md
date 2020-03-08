@@ -2,11 +2,13 @@
 
 # Table of Content #
 
-1. [Authentication](#Authentication)
-1. [Streaming Source](#Streaming-Source)
-1. [Series](#Series)
-1. [Torrent Status](#Torrent-Status)
-1. [Episodes](#Episodes)
+- [Table of Content](#table-of-content)
+- [General Information](#general-information)
+- [Streaming Source](#streaming-source)
+- [Series](#series)
+- [Episodes](#episodes)
+  - [Add Subtitles](#add-subtitles)
+- [Torrent Status](#torrent-status)
 
 # General Information #
 - All api endpoints require [authentication](#authentication) except for /login and /register
@@ -32,7 +34,7 @@ Parameter                         | Type    | Description
 **Example request (with only necesarry headers)**
 ```bash
 curl --request POST \
-  --url http://api.biedaflix.pl/streamingSource \
+  --url http://api.example.com/streamingSource \
   --header 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0LmVtYWlsQGdtYWlsLmNvbSIsImlhdCI6MTU4MDY5MDczMCwiZXhwIjoxNTgwODYzNTMwfQ.pTFaaGWlv1ItF0d-cZLF9dmnw1eN9f3HKJkYJvhfVcQ' \
   --header 'content-type: multipart/form-data;\
   --form name=netflix \
@@ -59,7 +61,7 @@ Property    | Type    | Description
 {
         "id": "5e3770e86c5d61571b3dff8a",
         "name": "netflix",
-        "path": "http://api.biedaflix.pl/files/StreamingServiceSource/netflix.png"
+        "path": "http://api.example.com/files/StreamingServiceSource/netflix.png"
 }
 ```
 
@@ -97,7 +99,7 @@ Property    | Type    | Description
 {
         "id": "5e3770e86c5d61571b3dff8a",
         "name": "netflix",
-        "path": "http://api.biedaflix.pl/files/StreamingServiceSource/netflix.png"
+        "path": "http://api.example.com/files/StreamingServiceSource/netflix.png"
 }
 ```
 
@@ -138,12 +140,12 @@ Property    | Type    | Description
     {
         "id": "5e3770e86c5d61571b3dff8a",
         "name": "netflix",
-        "path": "http://api.biedaflix.pl/files/StreamingServiceSource/netflix.png"
+        "path": "http://api.example.com/files/StreamingServiceSource/netflix.png"
     },
     {
         "id": "5e3772ec6c5d61571b3dff8b",
         "name": "disnenyxD",
-        "path": "http://api.biedaflix.pl/files/StreamingServiceSource/disnenyxD.png"
+        "path": "http://api.example.com/files/StreamingServiceSource/disnenyxD.png"
     }
 ]
 ```

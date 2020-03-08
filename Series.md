@@ -1,6 +1,4 @@
-# Table of Content #
 
-- [Table of Content](#table-of-content)
 - [Respones](#respones)
   - [Series Status](#series-status)
   - [Light Series Response](#light-series-response)
@@ -208,8 +206,6 @@ The response is an instance of freshly patched series presented in the form of [
 
 ## Get Series ##
 
----
-
 **Path**
 
 
@@ -252,6 +248,8 @@ the response is either [Light Series Response](#light-series-response) or [Full 
     }
 
 ```
+
+---
 
 ## Get All Series ##
 
@@ -355,15 +353,15 @@ DELETE /series?id={id}
 
 **Request Params**
 
-Parameter          | Required            | Type    
--------------------|---------------------|---------
-`id`               |    false            | String 
+Parameter         | Type    
+------------------|---------
+`id`              | String 
 
 
 **Response**
 
 HTTP Status Code                  | Scenario
 ----------------------------------|---------------------
-204 NO Content                    | all scenarios
+204 No Content                    | all scenarios
 
 ---

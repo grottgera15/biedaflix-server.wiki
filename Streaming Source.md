@@ -1,6 +1,11 @@
 
-# Table Of Content #
-
+- [Respones](#respones)
+- [Standard Streaming Source Response](#standard-streaming-source-response)
+- [Endpoints](#endpoints)
+  - [Create Streaming Source](#create-streaming-source)
+  - [Update Streaming Source](#update-streaming-source)
+  - [Get All Sources](#get-all-sources)
+  - [Delete Source](#delete-source)
 
 ---
 
@@ -129,12 +134,12 @@ represented as [Standard Streaming Source Response](#Standard-Streaming-Source-R
     {
         "id": "5e3770e86c5d61571b3dff8a",
         "name": "example",
-        "path": "http://api.biedaflix.pl/files/StreamingServiceSource/example.png"
+        "path": "http://api.example.com/files/StreamingServiceSource/example.png"
     },
     {
         "id": "5e3772ec6c5d61571b3dff8b",
         "name": "another example",
-        "path": "http://api.biedaflix.pl/files/StreamingServiceSource/another_example.png"
+        "path": "http://api.example.com/files/StreamingServiceSource/another_example.png"
     }
 ]
 ```

@@ -1,10 +1,10 @@
-# Table of Content #
-- [Table of Content](#table-of-content)
+
 - [Responses](#responses)
   - [Standard User Response](#standard-user-response)
   - [Administrative User Response](#administrative-user-response)
 - [Endpoints](#endpoints)
   - [Register User](#register-user)
+  - [Get Single Administrative User](#get-single-administrative-user)
   - [Get Single User](#get-single-user)
   - [Get All Users](#get-all-users)
   - [Update User](#update-user)
@@ -58,12 +58,9 @@ Property    | Type    | Description
         "id": "5e6181649d8fa7728873c68f",
         "name": "admin",
         "allowedOperations": [
-          "PUT",
-          "PATCH",
-          "DELETE",
-          "READ",
-          "ADMINISTRATE_USERS",
-          "ADMINISTRATE_SERIES"
+            "ADMINISTRATE_SOURCES",
+            "ADMINISTRATE_USERS",
+            "ADMINISTRATE_SERIES"
         ]
       }
     ],
@@ -102,13 +99,60 @@ HTTP Status Code                  | Scenario
 
 ---
 
+## Get Single Administrative User ##
+
+**Path**
+
+
+```
+GET /administrateUser?id={id}
+```
+
+**Request Params**
+
+Parameter                      | Type    | Description
+------------------------------------------|---------|-----------
+`id`                            | String | id of wanted user
+
+**Response**
+
+HTTP Status Code                  | Scenario
+----------------------------------|---------------------
+200 OK                          | success
+400 Bad Request                 | invalid id
+
+response is an instance of [Administrative User Response](#ad)
+
+**Example**
+
+```yaml
+{
+    "id": "5e61835840284b022c161c5e",
+    "email": "example@example.com",
+    "username": "admin",
+    "roles": [
+      {
+        "id": "5e6181649d8fa7728873c68f",
+        "name": "admin",
+        "allowedOperations": [
+            "ADMINISTRATE_SOURCES",
+            "ADMINISTRATE_USERS",
+            "ADMINISTRATE_SERIES"
+        ]
+      }
+    ],
+    "accepted": true
+  }
+```
+---
+
 ## Get Single User ##
 
 **Path**
 
 
 ```
-POST /user?id={id}
+GET /user?id={id}
 ```
 
 **Request Params**
@@ -193,8 +237,6 @@ response is a list of [Standard User Response](#Standard-User-Response)
 GET /administrateUsers?roleId={roleID}&accepted={accepted}
 ```
 
-
-
 **Request Params**
 
 Parameter          | Required              | Type    | Description
@@ -265,11 +307,11 @@ second one is for administrators to change user's permissions and acceptance
 
 **Path**
 
-***content-type=multipart/form-data***
+***content-type=application/json***
 
 
 ```
-PUT /user?id={id}
+PATCH /user?id={id}
 ```
 
 **Request Params**
@@ -280,6 +322,7 @@ Parameter          | Required            | Type
 `username`         |    false            | String 
 `email`            |    false            | String
 `password`         |    false            | String
+
 
 **Response**
 

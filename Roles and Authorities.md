@@ -3,15 +3,17 @@
 To access some of the API endpoints users neeed to have special [Authorities](#)
 
 # Table Of Content #
-1. [Authorities](#Authorities)
-1. [Responses](#Responses)
-    1. [Role Response](#Role-Response)
-1. [Endpoints](#Endpoints)
-    1. [Get All Operations](#Get-All-Operations)
-    1. [Add Role](#Add-Role)
-    1. [Get All Roles](#Get-All-Roles)
-    1. [Update Role](#Update-Role)
-    1. [Delete Role](#Delete-Role)
+- [Roles and Authorities](#roles-and-authorities)
+- [Table Of Content](#table-of-content)
+- [Authorities](#authorities)
+- [Responses](#responses)
+  - [Role Response](#role-response)
+- [Endpoints](#endpoints)
+  - [Get All Operations](#get-all-operations)
+  - [Add Role](#add-role)
+  - [Get All Roles](#get-all-roles)
+  - [Update Role](#update-role)
+  - [Delete Role](#delete-role)
 
 # Authorities #
 
