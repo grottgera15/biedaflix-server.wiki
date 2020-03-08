@@ -43,10 +43,12 @@ Property    | Type
 
 **Path**
 ```
-POST /streamingSource
+POST /streamingSources
 ```
 
 **content-type=multipart/form-data**
+
+**Request Body**
 
 Parameter                         | Type    | Description
 ----------------------------------|---------|------------
@@ -76,14 +78,21 @@ The response is a [Standard Streaming Source Response](#Standard-Streaming-Sourc
 
 **Path**
 ```
-PATCH /streamingSources
+PATCH /streamingSources/{id}
 ```
 
 **content-type=multipart/form-data**
 
+**Request Params**
+
 Parameter           | Required             | Type    | Description
 --------------------|-------------|---------|---------------------
 `id`                | true          | string | id of streaming service you want to update
+
+**Request Body**
+
+Parameter           | Required             | Type    | Description
+--------------------|-------------|---------|---------------------
 `name`              | false         | string  | streaming service name
 `logo`              | false         | multipartFile  | streaming service logo
 
@@ -151,7 +160,7 @@ this endpoint will return list of all the series that use said source
 
 **Path**
 ```
-DELETE /streamingSource?id={id}
+DELETE /streamingSources/{id}
 ```
 
 **Request Params**

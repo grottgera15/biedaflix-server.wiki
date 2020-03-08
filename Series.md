@@ -118,6 +118,8 @@ Property    | Type             | Description
 POST /series
 ```
 
+**Request Body**
+
 Parameter           | Required             | Type    | Description
 --------------------|-------------|---------|------------
 `name`              |    yes          | string  | series name
@@ -163,8 +165,16 @@ The response is an instance of newly created series presented in the form of [Li
 ***content-type=multipart/form-data***
 
 ```
-POST /series
+POST /series/{id}
 ```
+
+**Request Params**
+
+Parameter         | Type    
+------------------|---------
+`id`              | String 
+
+**Request Body**
 
 Parameter           | Required             | Type    | Description
 --------------------|-------------|---------|------------
@@ -210,7 +220,7 @@ The response is an instance of freshly patched series presented in the form of [
 
 
 ```
-GET /series
+GET /series/{id}?showSeasons={showSeasons}
 ```
 
 **Request Params**
@@ -257,14 +267,14 @@ the response is either [Light Series Response](#light-series-response) or [Full 
 
 
 ```
-GET /allSeries?showSeasons={showSeasons}&status={status}&sourceId={id}
+GET /series?showSeasons={showSeasons}&status={status}&sourceId={id}
 ```
 
 **Request Params**
 
 Parameter            | Required             | Type    | Description
 ---------------------|------------|---------|------------
-`showSeasons`        |    false         | boolean  | whether you want to get full response or light one
+`showSeasons`        |    false         | boolean  | whether you want to get full response or light one (by default set to false)
 `status`                |    false          | [SeriesStatus](#series-status)  | the status you want to filter series by
 `sourceId`              | false             | string | [Streaming Source](#Streaming-Source) id you want to filter series by
 
@@ -348,7 +358,7 @@ the response is an array of either [Light Series Response](#light-series-respons
 
 
 ```
-DELETE /series?id={id}
+DELETE /series/{id}
 ```
 
 **Request Params**

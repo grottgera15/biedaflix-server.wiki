@@ -103,7 +103,7 @@ response is a list of all available [Authorities](#Authorities)
 **content-type=application/json**
 
 ```
-POST /role
+POST /roles
 ```
 
 **Request Body**
@@ -174,7 +174,7 @@ Response is a list of [Role Response](#Role-Response) objectsd
 **content-type=application/json**
 
 ```
-PUT /role?id={id}
+PUT /roles/{id}
 ```
 
 **Request Params**
@@ -208,7 +208,7 @@ Using this endpoint you can delete  requested role, please do keep in mind that 
 **Path**
 
 ```
-DELETE /role?id={id}
+DELETE /roles/{id}
 ```
 
 **Request Params**

@@ -103,8 +103,10 @@ thumbs property is usually a really long array but for simplicity in the followi
 ***content-type=application/json***
 
 ```
-POST /episode
+POST /episodes
 ```
+
+**Request Body**
 
 Parameter             |  Required          | Type    | Description
 ----------------------|-----------|---------|------------
@@ -148,7 +150,7 @@ The response is an instance of newly created episode presented in the form of [E
 ***content-type=application/json***
 
 ```
-PATCH /episode?id={id}
+PATCH /episodes/{id}
 ```
 
 **Request Params**
@@ -202,7 +204,7 @@ The response is an instance of freshly patched series presented in the form of [
 **Path**
 
 ```
-GET /episode?id={id}
+GET /episode/{id}
 ```
 
 **Request Params**
@@ -269,7 +271,7 @@ the response is an instance of [Episode Full Response](#full-episode-response)
 
 
 ```
-DELETE /episode?id={id}
+DELETE /episodes/{id}
 ```
 
 **Request Params**

@@ -78,7 +78,7 @@ Property    | Type    | Description
 ***content-type=application/json***
 
 ```
-POST /register
+POST /user
 ```
 
 **Request Body**
@@ -105,7 +105,7 @@ HTTP Status Code                  | Scenario
 
 
 ```
-GET /administrateUser?id={id}
+GET /admin/users/{id}
 ```
 
 **Request Params**
@@ -152,7 +152,7 @@ response is an instance of [Administrative User Response](#ad)
 
 
 ```
-GET /user?id={id}
+GET /users/{id}
 ```
 
 **Request Params**
@@ -234,7 +234,7 @@ response is a list of [Standard User Response](#Standard-User-Response)
 **Path**
 
 ```
-GET /administrateUsers?roleId={roleID}&accepted={accepted}
+GET /admin/users?roleId={roleID}&accepted={accepted}
 ```
 
 **Request Params**
@@ -307,18 +307,24 @@ second one is for administrators to change user's permissions and acceptance
 
 **Path**
 
-***content-type=application/json***
+***content-type=multipart/form-data***
 
 
 ```
-PATCH /user?id={id}
+PATCH /users/{id}
 ```
 
 **Request Params**
 
 Parameter          | Required            | Type    
 -------------------|---------------------|---------
-`id`               |    false            | String 
+`id`               |    true            | String 
+
+
+** Request Body **
+
+Parameter          | Required            | Type    
+-------------------|---------------------|---------
 `username`         |    false            | String 
 `email`            |    false            | String
 `password`         |    false            | String
@@ -350,9 +356,8 @@ response is an instance of
 
 ***content-type=application/json***
 
-
 ```
-PUT /administrateUser?id={id}
+PUT /admin/users/{id}
 ```
 
 **Request Params**
@@ -397,14 +402,14 @@ response is an instance of [Administrative User Response](#Administrative-User-R
 
 
 ```
-DELETE /administrateUser?id={id}
+DELETE /users/{id}
 ```
 
 **Request Params**
 
 Parameter          | Required            | Type    
 -------------------|---------------------|---------
-`id`               |    false            | String 
+`id`               |    true            | String 
 
 
 **Response**
