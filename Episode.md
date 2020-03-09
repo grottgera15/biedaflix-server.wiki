@@ -204,7 +204,7 @@ The response is an instance of freshly patched series presented in the form of [
 **Path**
 
 ```
-GET /episode/{id}
+GET /episodes/{id}
 ```
 
 **Request Params**
