@@ -165,7 +165,7 @@ The response is an instance of newly created series presented in the form of [Li
 ***content-type=multipart/form-data***
 
 ```
-POST /series/{id}
+PATCH /series/{id}
 ```
 
 **Request Params**
