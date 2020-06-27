@@ -89,6 +89,7 @@ Property    | Type             | Description
             {
                 "id": "5e642f0f1ba845391f9e0645",
                 "episodeNumber": 1,
+                "seasonNumber": 1,
                 "name": "test episode name",
                 "status": "NO_SUBTITLES",
                 "releaseDate": 1583628031
@@ -106,11 +107,10 @@ Property    | Type             | Description
 
 **Path**
 
-***content-type=multipart/form-data***
-
 ```
 POST /series
 ```
+***content-type=application/json***
 
 **Request Body**
 
@@ -120,8 +120,6 @@ Parameter           | Required             | Type    | Description
 `description`       |    yes          | string  | series description
 `sourceId`          |    yes          | string  | [Streaming Source](#Streaming-Source) ID
 `status`           |    yes          | [SeriesStatus](#series-status) | current status of series
-`banner`            |    no          | multipartFile | series banner
-`logo`              |    no          | multipartFile | series logo
 
 **Response**
 
@@ -138,12 +136,8 @@ The response is an instance of newly created series presented in the form of [Li
         "id": "5e642efc1ba845391f9e0644",
         "name": "example series",
         "description": "this is a description",
-        "banner": {
-            "path": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/banner.mp4"
-        },
-        "logo": {
-            "path": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/logo.png"
-        },
+        "banner": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/banner.mp4",
+        "logo": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/logo.png",
         "sourceId": "5e60f2a434398a6a8b7687b8",
         "status": "FINISHED"
     }
@@ -158,11 +152,11 @@ The response is an instance of newly created series presented in the form of [Li
 
 **Path**
 
-***content-type=multipart/form-data***
-
 ```
 PATCH /series/{id}
 ```
+
+***content-type=application/json***
 
 **Request Params**
 
@@ -174,12 +168,10 @@ Parameter         | Type
 
 Parameter           | Required             | Type    | Description
 --------------------|-------------|---------|------------
-`name`              |    yes          | string  | series name
-`description`       |    yes          | string  | series description
-`sourceId`          |    yes          | string  | [Streaming Source](#Streaming-Source) ID
-`status`           |    yes          | [SeriesStatus](#series-status) | current status of series
-`banner`            |    yes          | multipartFile | series banner
-`logo`              |    yes          | multipartFile | series logo
+`name`              |    false          | string  | series name
+`description`       |    false          | string  | series description
+`sourceId`          |    false          | string  | [Streaming Source](#Streaming-Source) ID
+`status`           |    false          | [SeriesStatus](#series-status) | current status of series
 
 **Response**
 
@@ -196,12 +188,8 @@ The response is an instance of freshly patched series presented in the form of [
         "id": "5e642efc1ba845391f9e0644",
         "name": "name was changed",
         "description": "this is a new description",
-        "banner": {
-            "path": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/banner.mp4"
-        },
-        "logo": {
-            "path": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/logo.png"
-        },
+        "banner": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/banner.mp4",
+        "logo": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/logo.png",
         "sourceId": "5e60f2a434398a6a8b7687b8",
         "status": "NEW_EPISODES"
     }
@@ -216,7 +204,7 @@ The response is an instance of freshly patched series presented in the form of [
 
 
 ```
-GET /series/{id}?showSeasons={showSeasons}
+GET /series/{id}?showEpisodes={showEpisodes}
 ```
 
 **Request Params**
@@ -224,7 +212,7 @@ GET /series/{id}?showSeasons={showSeasons}
 Parameter            | Required             | Type    | Description
 ---------------------|------------|---------|------------
 `id`                 |    true          | string  | id of requested series
-`showSeasons`        |    false         | boolean  | whether you want to get full response or light one
+`showEpisodes`        |    false         | boolean  | whether you want to get full response or light one
 
 **Response**
 
@@ -233,7 +221,7 @@ HTTP Status Code                  | Scenario
 200 OK                            | success
 400 Bad Request                   | wrong id
 
-the response is either [Light Series Response](#light-series-response) or [Full Series Response](#full-series-response) depending on `showSeasons`
+the response is either [Light Series Response](#light-series-response) or [Full Series Response](#full-series-response) depending on `showEpisodes`
 
 **Example**
 
@@ -243,12 +231,8 @@ the response is either [Light Series Response](#light-series-response) or [Full 
         "id": "5e642efc1ba845391f9e0644",
         "name": "name was changed",
         "description": "this is a new description",
-        "banner": {
-            "path": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/banner.mp4"
-        },
-        "logo": {
-            "path": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/logo.png"
-        },
+        "banner": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/banner.mp4",
+        "logo": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/logo.png",
         "sourceId": "5e60f2a434398a6a8b7687b8",
         "status": "NEW_EPISODES"
     }
@@ -263,14 +247,14 @@ the response is either [Light Series Response](#light-series-response) or [Full 
 
 
 ```
-GET /series?showSeasons={showSeasons}&status={status}&sourceId={id}
+GET /series?showEpisodes={showEpisodes}&status={status}&sourceId={id}
 ```
 
 **Request Params**
 
 Parameter            | Required             | Type    | Description
 ---------------------|------------|---------|------------
-`showSeasons`        |    false         | boolean  | whether you want to get full response or light one (by default set to false)
+`showEpisodes`        |    false         | boolean  | whether you want to get full response or light one (by default set to false)
 `status`                |    false          | [SeriesStatus](#series-status)  | the status you want to filter series by
 `sourceId`              | false             | string | [Streaming Source](#Streaming-Source) id you want to filter series by
 
@@ -281,7 +265,7 @@ HTTP Status Code                  | Scenario
 ----------------------------------|---------------------
 200 OK                            | all scenarios
 
-the response is an array of either [Light Series Response](#light-series-response) or [Full Series Response](#full-series-response) depending on `showSeasons`
+the response is an array of either [Light Series Response](#light-series-response) or [Full Series Response](#full-series-response) depending on `showEpisodes`
 
 **Example**
 
@@ -291,16 +275,11 @@ the response is an array of either [Light Series Response](#light-series-respons
         "id": "5e642efc1ba845391f9e0644",
         "name": "example series",
         "description": "this is a description",
-        "banner": {
-            "path": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/banner.png"
-        },
-        "logo": {
-            "path": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/logo.png"
-        },
+        "banner": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/banner.png",
+        "logo": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/logo.png",
         "sourceId": "5e60f2a434398a6a8b7687b8",
         "status": "FINISHED",
-        "seasons": {
-            "1": [
+        "episodes": [
                 {
                     "id": "5e643f605fc20239500cd154",
                     "episodeNumber": 1,
@@ -322,16 +301,10 @@ the response is an array of either [Light Series Response](#light-series-respons
         "id": "5e64338c4b9a1b534807be17",
         "name": "another example series",
         "description": "this is also a description",
-        "banner": {
-            "path": "http://api.example.com/files/series/5e64338c4b9a1b534807be17/banner.png"
-        },
-        "logo": {
-            "path": null
-        },
+        "banner": "http://api.example.com/files/series/5e64338c4b9a1b534807be17/banner.png",
         "sourceId": "5e60f2a434398a6a8b7687b8",
         "status": "FINISHED",
-        "seasons": {
-            "1" : [
+        "episodes": [
                 {
                     "id": "5e643f645fc40229580cd154",
                     "episodeNumber": 1,
@@ -339,7 +312,6 @@ the response is an array of either [Light Series Response](#light-series-respons
                     "status": "AVAILABLE",
                     "releaseDate": 1583622031
                 }
-            ]
         }
     }
 ]
@@ -377,3 +349,53 @@ HTTP Status Code                  | Scenario
 # Files #
 
 ## Add Series Banner ##
+
+**Requires "ADMINISTRATE_SERIES" Authority**
+
+**Path**
+```
+POST /series/{id}/banner
+```
+
+***content-type=multipart/form-data***
+
+**Request Params**
+
+Parameter          | Type    
+-------------------|---------
+`file`             | MultipartFile 
+
+
+**Response**
+
+HTTP Status Code                  | Scenario
+----------------------------------|---------------------
+201 Created                       | success
+
+---
+
+## Add Series Logo ##
+
+**Requires "ADMINISTRATE_SERIES" Authority**
+
+**Path**
+```
+POST /series/{id}/logo
+```
+
+***content-type=multipart/form-data***
+
+**Request Params**
+
+Parameter          | Type    
+-------------------|---------
+`file`             | MultipartFile 
+
+
+**Response**
+
+HTTP Status Code                  | Scenario
+----------------------------------|---------------------
+201 Created                       | success
+
+---
