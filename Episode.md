@@ -7,6 +7,7 @@
   - [Update Episode](#update-episode)
   - [Get Episode](#get-episode)
   - [Delete Episode](#delete-episode)
+- [Files](#files)
   - [Add Subtitles](#Add-Subtitles)
 
 # Episode Status #
@@ -310,6 +311,8 @@ HTTP Status Code                  | Scenario
 204 NO Content                    | all scenarios
 
 ---
+
+# Files #
 
 ## Add Subtitles ##
 

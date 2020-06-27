@@ -101,6 +101,7 @@ Property    | Type             | Description
 # Endpoints #
 
 ## Create Series ##
+**Requires "ADMINISTRATE_SERIES" Authority**
 
 **Path**
 
@@ -151,6 +152,8 @@ The response is an instance of newly created series presented in the form of [Li
 ---
 
 ## Update Series ##
+**Requires "ADMINISTRATE_SERIES" Authority**
+
 
 **Path**
 
@@ -345,6 +348,8 @@ the response is an array of either [Light Series Response](#light-series-respons
 ---
 
 ## Delete Series ##
+**Requires "ADMINISTRATE_SERIES" Authority**
+
 
 **Path**
 
