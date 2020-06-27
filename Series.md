@@ -33,8 +33,8 @@ Property    | Type             | Description
 `id`        | string            |
 `name`      | string            |
 `description` | string          |
-`banner`    | MediaFileResponse | [Media File Response](#Media-File-Response) that links to series banner
-`logo`      | MediaFileResponse | [Media File Response ](#Media-File-Response) that links to series logo
+`banner`    | URL | url to banner file
+`logo`      | URL | url to logo file
 `sourceId`  | string            | id of the [Streaming Source](#Streaming-Source) that series is associated with
 `status`    | SeriesStatus      | current value of [Series Status Enum](#Series-Status)
 
@@ -46,12 +46,8 @@ Property    | Type             | Description
         "id": "5e642efc1ba845391f9e0644",
         "name": "example series",
         "description": "this is a description",
-        "banner": {
-            "path": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/banner.mp4"
-        },
-        "logo": {
-            "path": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/logo.png"
-        },
+        "banner": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/banner.mp4",
+        "logo": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/logo.png",
         "sourceId": "5e60f2a434398a6a8b7687b8",
         "status": "FINISHED"
     }
@@ -62,17 +58,18 @@ Property    | Type             | Description
 
 ## Full Series Response ##
 
-Full series response contains all the data that we can find [Light Series Response](#light-series-response) but also an array of [Light Episode Response](#light-episode-response)
+Full series response contains all the data that we can find [Light Series Response](#light-series-response) but also an array of [Light Episode Response](#light-episode-response) that are a part of said series.
 
 Property    | Type             | Description
 ------------|------------------|------------
 `id`        | string            |
 `name`      | string            |
 `description` | string          |
-`banner`    | MediaFileResponse | [Media File Response](#Media-File-Response) that links to series banner
-`logo`      | MediaFileResponse | [Media File Response ](#Media-File-Response) that links to series logo
+`banner`    | URL | url to banner file
+`logo`      | URL | url to logo file
 `sourceId`  | string            | id of the [Streaming Source](#Streaming-Source) that series is associated with
 `status`    | SeriesStatus      | current value of [Series Status Enum](#Series-Status)
+`episodes` | List<[Light Episode Response](#light-episode-response)> | List of episodes in the series, sorted by ***season*** and ***episode number***
 
 **Example**
 
@@ -83,25 +80,20 @@ Property    | Type             | Description
         "id": "5e642efc1ba845391f9e0644",
         "name": "example series",
         "description": "this is a example description",
-        "banner": {
-            "path": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/banner.png"
-        },
-        "logo": {
-            "path": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/logo.png"
-        },
+        "banner": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/banner.png",
+        "logo": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/logo.png",
         "sourceId": "5e60f2a434398a6a8b7687b8",
         "status": "FINISHED",
-        "seasons": {
-            "1": [
-                {
-                    "id": "5e642f0f1ba845391f9e0645",
-                    "episodeNumber": 1,
-                    "name": "test episode name",
-                    "status": "NO_SUBTITLES",
-                    "releaseDate": 1583628031
-                }
-            ]
-        }
+        "episodes": [
+            {
+                "id": "5e642f0f1ba845391f9e0645",
+                "episodeNumber": 1,
+                "name": "test episode name",
+                "status": "NO_SUBTITLES",
+                "releaseDate": 1583628031
+            }
+        ]
+
     }
 
 ```

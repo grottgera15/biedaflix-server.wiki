@@ -30,6 +30,7 @@ Property                         | Type    | Description
 ----------------------------------|---------|------------
 `id`                        | string  | [Series](#Series) id
 `episodeNumber`                    | int     | episode number in season
+`seasonNumber`                      | int  | season this episode belongs to
 `name`                            | string     | episode name
 `status`                          | [Series Status Enum](#Series-Status)  | current value of [Series Status Enum](#Series-Status)
 `releaseDate`                     | date    | releaseDate
@@ -40,6 +41,7 @@ Property                         | Type    | Description
 {
     "id": "5e643f605fc20239500cd154",
     "episodeNumber": 1,
+    "seasonNumber" : 1,
     "name": "test episode name",
     "status": "UNAVAILABLE",
     "releaseDate": 1383628031
@@ -56,6 +58,7 @@ Property    | Type    | Description
 ------------|---------|------------
 `id`        | string | ID of the episode
 `episodeNumber` | int | episode number in season
+`seasonNumber`  | int  | season this episode belongs to
 `name`   | string  | episode name
 `status`                          | [Series Status Enum](#Series-Status)  | current value of [Series Status Enum](#Series-Status)
 `releaseDate` | Date | release date of the episode
@@ -73,6 +76,7 @@ thumbs property is usually a really long array but for simplicity in the followi
 {
     "id": "5e642f0f1ba845391f9e0645",
     "episodeNumber": 3,
+    "seasonNumber" : 1,
     "name": "test episode name",
     "status": "AVAILABLE",
     "releaseDate": 1383628031
@@ -100,6 +104,7 @@ thumbs property is usually a really long array but for simplicity in the followi
     "nextEpisode" : {
         "id": "5e643f605fc20239500cd154",
         "episodeNumber": 4,
+        "seasonNumber: " 1,
         "name": "next test episode",
         "status": "AVAILABLE",
         "releaseDate": 1383628031
@@ -149,6 +154,7 @@ The response is an instance of newly created episode presented in the form of [E
 {
     "id": "5e643f605fc20239500cd154",
     "episodeNumber": 1,
+    "seasonNumber" : 1,
     "name": "test episode name",
     "status": "UNAVAILABLE",
     "releaseDate": 1383628031
@@ -202,6 +208,7 @@ The response is an instance of freshly patched episode presented in the form of 
     {
     "id": "5e643f605fc20239500cd154",
     "episodeNumber": 1,
+    "seasonNumber" : 1,
     "name": "patched episode name",
     "status": "UNAVAILABLE",
     "releaseDate": 1383628031
@@ -240,6 +247,7 @@ the response is an instance of [Episode Full Response](#full-episode-response)
 {
     "id": "5e642f0f1ba845391f9e0645",
     "episodeNumber": 3,
+    "seasonNumber" : 2,
     "name": "test episode name",
     "status": "AVAILABLE",
     "releaseDate": 1383628031
@@ -267,8 +275,15 @@ the response is an instance of [Episode Full Response](#full-episode-response)
         ,
         
            "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/thumbs/thumb0006.jpg"
-        
-    ]
+    ],
+    "nextEpisode" : {
+        "id": "5e643f605fc20239500cd154",
+        "episodeNumber": 4,
+        "seasonNumber: " 2,
+        "name": "next test episode",
+        "status": "AVAILABLE",
+        "releaseDate": 1383628031
+    }
 }
 
 ```
