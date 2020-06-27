@@ -264,16 +264,12 @@ the response is an instance of [Episode Full Response](#full-episode-response)
         ,
             "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/thumbs/thumb0002.jpg"
         ,
-        
             "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/thumbs/thumb0003.jpg"
         ,
-        
             "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/thumbs/thumb0004.jpg"
         ,
-        
            "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/thumbs/thumb0005.jpg"
         ,
-        
            "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/thumbs/thumb0006.jpg"
     ],
     "nextEpisode" : {
