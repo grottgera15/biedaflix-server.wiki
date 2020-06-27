@@ -6,7 +6,7 @@
   - [Update Streaming Source](#update-streaming-source)
   - [Get All Sources](#get-all-sources)
   - [Delete Source](#delete-source)
-
+- [Files](#files)
 ---
 
 # Respones #
@@ -39,21 +39,20 @@ Property    | Type
 # Endpoints #
 
 ## Create Streaming Source ##
-
+**Requires "ADMINISTRATE_SOURCES" Authority**
 
 **Path**
 ```
 POST /streamingSources
 ```
 
-**content-type=multipart/form-data**
+**content-type=application/json**
 
 **Request Body**
 
 Parameter                         | Type    | Description
 ----------------------------------|---------|------------
-`name`                        | string  | streaming service name
-`logo`                        | multipartFile  | streaming service logo
+`name`                            | string  | streaming service name
 
 **Response**
 
@@ -75,13 +74,14 @@ The response is a [Standard Streaming Source Response](#Standard-Streaming-Sourc
 ---
 
 ## Update Streaming Source ##
+**Requires "ADMINISTRATE_SOURCES" Authority**
 
 **Path**
 ```
 PATCH /streamingSources/{id}
 ```
 
-**content-type=multipart/form-data**
+**content-type=application/json**
 
 **Request Params**
 
@@ -94,8 +94,6 @@ Parameter           | Required             | Type    | Description
 Parameter           | Required             | Type    | Description
 --------------------|-------------|---------|---------------------
 `name`              | false         | string  | streaming service name
-`logo`              | false         | multipartFile  | streaming service logo
-
 
 **Response**
 
@@ -155,7 +153,9 @@ represented as [Standard Streaming Source Response](#Standard-Streaming-Source-R
 
 ## Delete Source ##
 
-This endpoint allows you to delete Streaming Source, but if source is associated with series,
+**Requires "ADMINISTRATE_SOURCES" Authority**
+
+This endpoint allows you to delete Streaming Source, but if source is associated with existing series,
 this endpoint will return list of all the series that use said source
 
 **Path**
@@ -188,12 +188,8 @@ this endpoint returns an object containg error message and list of [Light Series
             "id": "5e62579c4a98c317eab36e43",
             "name": "Example Series",
             "description": "this is a description",
-            "banner": {
-                "path": "http://api.example.com/files/series/5e62579c4a98c317eab36e43/banner.json"
-            },
-            "logo": {
-                "path": "http://api.example.com/files/series/5e62579c4a98c317eab36e43/logo.jpg"
-            },
+            "banner": "http://api.example.com/files/series/5e62579c4a98c317eab36e43/banner.json",
+            "logo": "http://api.example.com/files/series/5e62579c4a98c317eab36e43/logo.jpg",
             "sourceId": "5e6254474a98c317eab36e41",
             "status": "FINISHED"
         },
@@ -201,12 +197,8 @@ this endpoint returns an object containg error message and list of [Light Series
             "id": "5e6257a34a98c317eab36e44",
             "name": "Another Series",
             "description": "this is a description",
-            "banner": {
-                "path": "http://api.example.com/files/series/5e6257a34a98c317eab36e44/banner.json"
-            },
-            "logo": {
-                "path": "http://api.example.com/files/series/5e6257a34a98c317eab36e44/logo.jpg"
-            },
+            "banner": "http://api.example.com/files/series/5e6257a34a98c317eab36e44/banner.jpg",
+            "logo": "http://api.example.com/files/series/5e6257a34a98c317eab36e44/logo.jpg",
             "sourceId": "5e6254474a98c317eab36e41",
             "status": "FINISHED"
         }
@@ -215,3 +207,32 @@ this endpoint returns an object containg error message and list of [Light Series
 }
 
 ```
+---
+
+# Files #
+
+## Add StreamingSource Logo ##
+
+**Requires "ADMINISTRATE_SOURCES" Authority**
+
+**Path**
+```
+POST /streamingSources/{id}/logo
+```
+
+***content-type=multipart/form-data***
+
+**Request Params**
+
+Parameter          | Type    
+-------------------|---------
+`file`             | MultipartFile 
+
+
+**Response**
+
+HTTP Status Code                  | Scenario
+----------------------------------|---------------------
+201 Created                       | success
+
+---
