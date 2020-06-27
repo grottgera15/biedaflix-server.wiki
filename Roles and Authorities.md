@@ -22,9 +22,9 @@ Authority or operation is a string value associated with enum on the backend, th
 
 Operation            | Description
 ---------------------|------------
-`ADMINISTRATE_SOURCES`| let's user modify [Streaming Source](#Streaming-Source)
-`ADMINISTRATE_USERS`| let's user modify users roles and acceptance
-`ADMINISTRATE_SERIES`| let's user modify [Series](#Series)
+`ADMINISTRATE_SOURCES`| lets user modify [Streaming Source](#Streaming-Source)
+`ADMINISTRATE_USERS`| lets user modify users roles and acceptance
+`ADMINISTRATE_SERIES`| lets user modify [Series](#Series)
 
 
 While operations are static ( you can still get list of all available endpoints through endpoint  [Get All Operations](#Get-All-Operations) ), roles are not and can be managed through a set of endpoints described in this section of the wiki
