@@ -63,6 +63,7 @@ Property    | Type    | Description
 `name`   | string  | episode name
 `status`                          | [Series Status Enum](#Series-Status)  | current value of [Series Status Enum](#Series-Status)
 `releaseDate` | Date | release date of the episode
+`seriesId` | string | ID of series episode belongs to
 `videos` | HashMap | hash map containing links to video assets associated with given quality [1080,720,480]
 `subtitles` | HashMap | hash map containing links to subtitle assets associated with given language ["PL","ENG"]
 `thumbs` | Array | array of urls pointing to thumb images
@@ -81,7 +82,8 @@ thumbs property is usually a really long array but for simplicity in the followi
     "name": "test episode name",
     "status": "AVAILABLE",
     "releaseDate": 1383628031
-    "videoSources": {
+    "seriesId": "75sa542f0f1bae335391f9e05",
+    "videos": {
         "1080": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/1080.mp4",
         "720": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/720.mp4",
         "480": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/480.mp4"
@@ -251,8 +253,9 @@ the response is an instance of [Episode Full Response](#full-episode-response)
     "seasonNumber" : 2,
     "name": "test episode name",
     "status": "AVAILABLE",
-    "releaseDate": 1383628031
-    "videoSources": {
+    "releaseDate": 1383628031,
+    "seriesId": "75sa542f0f1bae335391f9e05",
+    "videos": {
         "1080": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/1080.mp4",
         "720": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/720.mp4",
         "480": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/480.mp4"

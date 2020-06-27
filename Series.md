@@ -9,6 +9,7 @@
   - [Get Series](#get-series)
   - [Get All Series](#get-all-series)
   - [Delete Series](#delete-series)
+- [Files](#files)
 
 # Respones #
 
@@ -372,3 +373,7 @@ HTTP Status Code                  | Scenario
 204 No Content                    | all scenarios
 
 ---
+
+# Files #
+
+## Add Series Banner ##
