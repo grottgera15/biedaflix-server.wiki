@@ -3,12 +3,8 @@
   - [Standard User Response](#standard-user-response)
 - [Endpoints](#endpoints)
   - [Register User](#register-user)
-  - [Get Single Administrative User](#get-single-administrative-user)
-  - [Get Single User](#get-single-user)
-  - [Get All Users](#get-all-users)
   - [Update User](#update-user)
   - [Delete User](#delete-user)
-
 - [Files](#files)
   - [Add User Avatar](#add-user-avatar)
 
@@ -67,9 +63,7 @@ HTTP Status Code                  | Scenario
 
 ---
 
-
-
-## Get Single User ##
+<!-- ## Get Single User ##
 
 **Path**
 
@@ -104,14 +98,9 @@ response is an instance of [Standard User Response](#Standard-User-Response)
 
 ```
 
----
+--- -->
 
-## Get All Users ##
-
-There are two ways to get all users the first one is for normal usage to get a list of [Standard User Response](#Standard-User-Response)
-
-The second one is intended for administrative ( which means it requires special [Authority]() ) usage and returns [Administrative User Response](#Administrative-User-Response)
-
+<!-- ## Get Users ##
 
 ---
 
@@ -150,92 +139,17 @@ response is a list of [Standard User Response](#Standard-User-Response)
         "username": "balodar1"
     }
 ]
-```
-
----
-
-**Path**
-
-```
-GET /admin/users?roleId={roleID}&accepted={accepted}
-```
-
-**Request Params**
-
-Parameter          | Required              | Type    | Description
--------------------|-----------------------|---------|-----------
-`roleId`           | false                  | String | [Role ID]() you want to filter users by, if no value is given endpoint returns users with all roles
-`accepted`         | false                  | bool   | filter users by their acceptance state
-
-
-**Response**
-
-HTTP Status Code                  | Scenario
-----------------------------------|---------------------
-200 Ok                            | valid request params and answer
-400 Bad Request                 | all other cases
-
-Response is a list of [Administrative User Response](#Administrative-User-Response)
-
-**Example**
-
-```yaml
-[
-    {
-        "id": "5e615ffa0b38af2ce185340b",
-        "email": "test.email@gmail.com",
-        "username": "boladar",
-        "roles": [],
-        "accepted": true
-    },
-    {
-        "id": "5e61835840284b022c161c5e",
-        "email": "example@example.com",
-        "username": "admin",
-        "roles": [
-            {
-                "id": "5e6181649d8fa7728873c68f",
-                "name": "admin",
-                "allowedOperations": [
-                    "PUT",
-                    "PATCH",
-                    "DELETE",
-                    "READ",
-                    "ADMINISTRATE_USERS",
-                    "ADMINISTRATE_SERIES"
-                ]
-            }
-        ],
-        "accepted": true
-    },
-    {
-        "id": "5e6193d940284b022c161c5f",
-        "email": "zest.email@gmail.com",
-        "username": "balodar1",
-        "roles": [],
-        "accepted": false
-    }
-]
-```
-
----
+``` -->
 
 ## Update User ##
 
-There are two separate endpoints for updating user data, first one is for users themselves to change information or login credentials
-
-second one is for administrators to change user's permissions and acceptance
-
----
-
 **Path**
-
-***content-type=multipart/form-data***
-
 
 ```
 PATCH /users/{id}
 ```
+
+***content-type=application/json***
 
 **Request Params**
 
@@ -276,3 +190,25 @@ response is an instance of
 # Files #
 
 ## Add User Avatar ## 
+
+**Path**
+```
+POST /users/{id}/avatar
+```
+
+***content-type=multipart/form-data***
+
+**Request Params**
+
+Parameter          | Type    
+-------------------|---------
+`file`             | MultipartFile 
+
+
+**Response**
+
+HTTP Status Code                  | Scenario
+----------------------------------|---------------------
+201 Created                       | success
+
+---
