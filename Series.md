@@ -10,7 +10,8 @@
   - [Get All Series](#get-all-series)
   - [Delete Series](#delete-series)
 - [Files](#files)
-
+  - [Add Series Banner](#add-series-banner)
+  - [Add Series Logo](#add-series-logo)
 # Respones #
 
 While interacting with API you can get 2 different Series responses from the server
