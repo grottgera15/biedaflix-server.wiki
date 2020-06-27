@@ -16,13 +16,13 @@ While interacting with API you can get 2 different Series responses from the ser
 
 ## Series Status ##
 
-Both of the series responses contain status enum, which can take one of four values:
+Both of the series responses contain status enum, which can take one of the following values:
 
-
-1. ANNOUNCED
-1. ONGOING 
-1. FINISHED 
-1. NEW_EPISODES
+- UNAVAILABLE
+- ANNOUNCED
+- ONGOING 
+- FINISHED 
+- NEW_EPISODES
 
 ---
 

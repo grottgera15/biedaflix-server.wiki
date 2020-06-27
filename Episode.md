@@ -61,7 +61,7 @@ Property    | Type    | Description
 `releaseDate` | Date | release date of the episode
 `videos` | HashMap | hash map containing links to video assets associated with given quality [1080,720,480]
 `subtitles` | HashMap | hash map containing links to subtitle assets associated with given language ["PL","ENG"]
-`thumbs` | Array | array of objects containing path to thumb assets
+`thumbs` | Array | array of urls pointing to thumb images
 `nextEpisode` | [Light Episode Response](#Light-Episode-Response) | Light episode response of the next episode
 
 
@@ -85,24 +85,17 @@ thumbs property is usually a really long array but for simplicity in the followi
         "PL": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/subPL.json"
     },
     "thumbs": [
-        {
-            "path": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/thumbs/thumb0001.jpg"
-        },
-        {
-            "path": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/thumbs/thumb0002.jpg"
-        },
-        {
-            "path": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/thumbs/thumb0003.jpg"
-        },
-        {
-            "path": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/thumbs/thumb0004.jpg"
-        },
-        {
-            "path": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/thumbs/thumb0005.jpg"
-        },
-        {
-            "path": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/thumbs/thumb0006.jpg"
-        }
+        "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/thumbs/thumb0001.jpg"
+        ,
+        "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/thumbs/thumb0002.jpg"
+        ,
+        "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/thumbs/thumb0003.jpg"
+        ,
+        "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/thumbs/thumb0004.jpg"
+        ,
+        "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/thumbs/thumb0005.jpg"
+        ,
+        "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/thumbs/thumb0006.jpg"
     ],
     "nextEpisode" : {
         "id": "5e643f605fc20239500cd154",
@@ -259,24 +252,22 @@ the response is an instance of [Episode Full Response](#full-episode-response)
         "PL": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/subPL.json"
     },
     "thumbs": [
-        {
-            "path": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/thumbs/thumb0001.jpg"
-        },
-        {
-            "path": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/thumbs/thumb0002.jpg"
-        },
-        {
-            "path": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/thumbs/thumb0003.jpg"
-        },
-        {
-            "path": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/thumbs/thumb0004.jpg"
-        },
-        {
-            "path": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/thumbs/thumb0005.jpg"
-        },
-        {
-            "path": "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/thumbs/thumb0006.jpg"
-        }
+        "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/thumbs/thumb0001.jpg"
+        ,
+            "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/thumbs/thumb0002.jpg"
+        ,
+        
+            "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/thumbs/thumb0003.jpg"
+        ,
+        
+            "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/thumbs/thumb0004.jpg"
+        ,
+        
+           "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/thumbs/thumb0005.jpg"
+        ,
+        
+           "http://api.example.com/files/series/5e642efc1ba845391f9e0644/5e642f0f1ba845391f9e0645/thumbs/thumb0006.jpg"
+        
     ]
 }
 
