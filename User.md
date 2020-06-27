@@ -1,7 +1,6 @@
 
 - [Responses](#responses)
   - [Standard User Response](#standard-user-response)
-  - [Administrative User Response](#administrative-user-response)
 - [Endpoints](#endpoints)
   - [Register User](#register-user)
   - [Get Single Administrative User](#get-single-administrative-user)
@@ -9,6 +8,9 @@
   - [Get All Users](#get-all-users)
   - [Update User](#update-user)
   - [Delete User](#delete-user)
+
+- [Files](#files)
+  - [Add User Avatar](#add-user-avatar)
 
 # Responses #
 
@@ -32,40 +34,6 @@ Property    | Type
     "email": "example@example.com",
     "username": "admin",
 }
-```
-
-## Administrative User Response ##
-
-this response contains all the data that you can find in [Standard User Response](#Standard-User-Response) plus information regarding permissions and user acceptance
-
-Property    | Type    | Description
-------------|---------|-------------
-`id`        | string |
-`email`     | string |
-`username`  | string |
-`roles`     | List  | this is a list containing [Roles]() that user has
-`accepted`   | bool  | this boolean requlates whether user can actually log in or not (depending on [application settings]())
-
-**Example**
-
-```yaml
-{
-    "id": "5e61835840284b022c161c5e",
-    "email": "example@example.com",
-    "username": "admin",
-    "roles": [
-      {
-        "id": "5e6181649d8fa7728873c68f",
-        "name": "admin",
-        "allowedOperations": [
-            "ADMINISTRATE_SOURCES",
-            "ADMINISTRATE_USERS",
-            "ADMINISTRATE_SERIES"
-        ]
-      }
-    ],
-    "accepted": true
-  }
 ```
 
 # Endpoints #
@@ -99,52 +67,7 @@ HTTP Status Code                  | Scenario
 
 ---
 
-## Get Single Administrative User ##
 
-**Path**
-
-
-```
-GET /admin/users/{id}
-```
-
-**Request Params**
-
-Parameter                      | Type    | Description
-------------------------------------------|---------|-----------
-`id`                            | String | id of wanted user
-
-**Response**
-
-HTTP Status Code                  | Scenario
-----------------------------------|---------------------
-200 OK                          | success
-400 Bad Request                 | invalid id
-
-response is an instance of [Administrative User Response](#ad)
-
-**Example**
-
-```yaml
-{
-    "id": "5e61835840284b022c161c5e",
-    "email": "example@example.com",
-    "username": "admin",
-    "roles": [
-      {
-        "id": "5e6181649d8fa7728873c68f",
-        "name": "admin",
-        "allowedOperations": [
-            "ADMINISTRATE_SOURCES",
-            "ADMINISTRATE_USERS",
-            "ADMINISTRATE_SERIES"
-        ]
-      }
-    ],
-    "accepted": true
-  }
-```
----
 
 ## Get Single User ##
 
@@ -350,72 +273,6 @@ response is an instance of
 }
 ```
 
----
+# Files #
 
-**Path**
-
-***content-type=application/json***
-
-```
-PUT /admin/users/{id}
-```
-
-**Request Params**
-
-Parameter                      | Type    | Description
-------------------------------------------|---------|-----------
-`id`                            | String | id of wanted user
-
-**Request Body**
-
-Property    | Type    | Description
-------------|---------|-------------
-`roles`     | List of strings | list of id's of roles that you want to assign to user
-`accepted`  | bool  | this boolean requlates whether user can actually log in or not (depending on [application settings]())
-
-**Response**
-
-HTTP Status Code                  | Scenario
-----------------------------------|---------------------
-200 OK                          | success
-400 Bad Request                 | invalid id or data
-
-response is an instance of [Administrative User Response](#Administrative-User-Response)
-
-**Example**
-
-```yaml
-{
-    "id": "5e615ffa0b38af2ce185340b",
-    "email": "test.email@gmail.com",
-    "username": "boladar",
-    "roles": [],
-    "accepted": false
-}
-```
-
----
-
-## Delete User ##
-
-**Path**
-
-
-```
-DELETE /users/{id}
-```
-
-**Request Params**
-
-Parameter          | Required            | Type    
--------------------|---------------------|---------
-`id`               |    true            | String 
-
-
-**Response**
-
-HTTP Status Code                  | Scenario
-----------------------------------|---------------------
-204 NO Content                    | all scenarios
-
----
+## Add User Avatar ## 
